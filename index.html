@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laora Pannozzo© — Directrice Artistique & Motion Designer</title>
+<meta name="description" content="Laora Pannozzo — Directrice Artistique & Motion Designer à Paris." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #999999;
+    --soft: #f5f5f3;
+    --border: #ececec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--fg);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: width 0.25s ease, height 0.25s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor.hover { width: 56px; height: 56px; }
+  .cursor.video { width: 80px; height: 80px; }
+  .cursor.video::after { content: 'PLAY'; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  @media (max-width: 768px) { .cursor { display: none; } }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    padding: 14px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-block {
+    color: var(--fg);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.15;
+    transition: color 0.3s ease;
+  }
+  .logo-name { font-weight: 700; font-size: 15px; letter-spacing: -0.015em; }
+  .logo-name sup { font-size: 0.55em; font-weight: 600; margin-left: 0.05em; vertical-align: super; top: -0.1em; position: relative; }
+  .logo-sub { font-size: 11px; font-weight: 500; opacity: 0.7; }
+  .hero-mode .logo-block { color: #fff; }
+  .hero-mode .nav-links a { color: #fff; }
+  .hero-mode .nav-links a::after { background: #fff; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.3s ease;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--fg);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Prominent contact CTA — without green dot */
+  .nav-cta {
+    background: var(--fg);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease, background 0.3s ease;
+    border: 1px solid var(--fg);
+  }
+  .nav-cta::after {
+    content: '→';
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+  .nav-cta:hover { transform: scale(1.05); }
+  .nav-cta:hover::after { transform: translateX(3px); }
+  .hero-mode .nav-cta { background: #fff; color: #000; border-color: #fff; }
+  @media (max-width: 768px) {
+    nav { padding: 14px 16px; }
+    nav.scrolled { padding: 10px 16px; }
+    .logo-sub { display: none; }
+    .nav-right { gap: 12px; }
+    .nav-links { display: none; }
+    .nav-cta { padding: 9px 16px; font-size: 12px; }
+  }
+
+  /* Floating Contact button */
+  .floating-contact {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 90;
+    background: var(--fg);
+    color: #fff;
+    padding: 16px 26px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+  .floating-contact.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .floating-contact:hover { transform: translateY(-3px) scale(1.03); }
+  .floating-contact .arrow {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    .floating-contact { bottom: 16px; right: 16px; padding: 12px 20px; font-size: 13px; }
+  }
+
+  /* SHOWREEL HERO */
+  .showreel {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+  .showreel video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sound-toggle {
+    position: absolute;
+    bottom: 28px;
+    right: 32px;
+    z-index: 4;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sound-toggle:hover { background: rgba(255,255,255,0.18); }
+  .sound-toggle svg { width: 16px; height: 16px; }
+  .scroll-hint-hero {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .scroll-hint-hero::after {
+    content: '';
+    width: 1px; height: 26px;
+    background: rgba(255,255,255,0.6);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0.4); transform-origin: top; opacity: 0.5; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  }
+
+  /* Section base */
+  section { padding: 110px 40px; position: relative; }
+  @media (max-width: 768px) { section { padding: 70px 20px; } }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg);
+    margin-bottom: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--fg);
+  }
+  .section-title {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 768px) { .section-title { margin-bottom: 36px; } }
+
+  /* SHOWCASE — Spike Bowl style on dark bg */
+  .showcase {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 90px 40px 60px;
+    margin: 0;
+  }
+  @media (max-width: 768px) { .showcase { padding: 60px 20px 40px; } }
+
+  .showcase-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+  }
+  .showcase-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .showcase-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .showcase-counter {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Stage: 2 thumb rows + active title below */
+  .showcase-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Thumb rows — exactly 2 rows, no wrap */
+  .thumbs-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .thumbs-row .project-card { flex: 0 0 auto; }
+  .thumbs-row .project-thumb {
+    width: auto;
+    aspect-ratio: var(--ratio, 9/16);
+    background: #1a1a1a;
+    border-radius: 4px;
+  }
+  /* Row 1 = horizontals (wider, shorter) */
+  #thumbsRow1 .project-thumb { height: clamp(110px, 14vw, 180px); }
+  /* Row 2 = verticals + square (taller for impact) */
+  #thumbsRow2 .project-thumb { height: clamp(220px, 30vw, 360px); }
+  @media (max-width: 768px) {
+    #thumbsRow1 .project-thumb { height: clamp(80px, 22vw, 140px); }
+    #thumbsRow2 .project-thumb { height: clamp(180px, 38vw, 280px); }
+    .thumbs-row { gap: 6px; }
+  }
+  .thumbs-row .project-thumb video { filter: brightness(0.7); }
+  .thumbs-row .project-card:hover .project-thumb video,
+  .thumbs-row .project-card.active .project-thumb video { filter: brightness(1); }
+  .thumbs-row .project-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,0.4);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .thumbs-row .project-card:hover .project-thumb::after,
+  .thumbs-row .project-card.active .project-thumb::after { opacity: 0; }
+
+  /* Active title — placed BELOW the thumbs */
+  .showcase-active-pane {
+    text-align: left;
+    padding-top: 4px;
+  }
+  .showcase-active-title {
+    font-size: clamp(20px, 2.6vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Bottom bar */
+  .showcase-bottom {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    align-items: end;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  @media (max-width: 900px) { .showcase-bottom { grid-template-columns: 1fr; gap: 20px; } }
+  .showcase-active-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .showcase-active-info .small-num {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+  .showcase-active-info .name-big {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #fff;
+  }
+  .showcase-active-info .tags-small {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    font-weight: 500;
+  }
+  .project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 26px;
+    justify-content: flex-end;
+    align-items: end;
+  }
+  @media (max-width: 900px) { .project-list { justify-content: flex-start; gap: 14px 18px; } }
+  .project-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.3s ease;
+    font-family: inherit;
+    padding: 0;
+  }
+  .project-list-item .num {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .project-list-item .name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .project-list-item:hover, .project-list-item.active { color: #fff; }
+
+  /* Project card */
+  .project-card {
+    cursor: pointer;
+    overflow: hidden;
+    background: transparent;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .project-thumb {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f0f0f0;
+    border-radius: 6px;
+    aspect-ratio: var(--ratio, 16/9);
+  }
+  .project-thumb video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+    filter: brightness(0.95);
+  }
+  .project-card:hover { transform: translateY(-6px); }
+  .project-card:hover .project-thumb video {
+    transform: scale(1.04);
+    filter: brightness(1);
+  }
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: end;
+    padding: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .project-card:hover .project-overlay { opacity: 1; transform: translateY(0); }
+  .project-view-btn {
+    background: #fff;
+    color: #000;
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-view-btn .dot { width: 5px; height: 5px; border-radius: 50%; background: #000; }
+
+  .vertical-card .project-meta, .square-card .project-meta {
+    padding: 14px 4px 0;
+  }
+  .project-num {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .project-name {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .project-tags {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-close {
+    position: fixed;
+    top: 20px;
+    right: 32px;
+    z-index: 1100;
+    background: var(--fg);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .modal-close:hover { transform: rotate(90deg); }
+  .modal-content { max-width: 1100px; margin: 0 auto; padding: 90px 40px 80px; }
+  @media (max-width: 768px) { .modal-content { padding: 80px 20px 60px; } .modal-close { top: 16px; right: 16px; } }
+  .modal-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+  .modal-title { font-size: clamp(36px, 5vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: var(--fg); margin-bottom: 40px; }
+  .modal-video { position: relative; width: 100%; margin: 0 auto 50px; background: #000; border-radius: 6px; overflow: hidden; aspect-ratio: var(--ratio, 16/9); }
+  .modal-video.vertical { max-width: 440px; }
+  .modal-video.square { max-width: 680px; }
+  .modal-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .modal-info { display: grid; grid-template-columns: 1fr 2fr; gap: 50px; margin-top: 60px; margin-bottom: 60px; }
+  @media (max-width: 768px) { .modal-info { grid-template-columns: 1fr; gap: 28px; } }
+  .modal-side dl { display: grid; gap: 22px; }
+  .modal-side dt { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .modal-side dd { font-size: 14px; color: var(--fg); font-weight: 500; }
+  .modal-block h3 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; font-weight: 600; }
+  .modal-block p { font-size: 16px; line-height: 1.7; color: var(--fg); margin-bottom: 28px; font-weight: 500; }
+  .modal-block p + h3 { margin-top: 14px; }
+
+  /* Modal gallery */
+  .gallery-section { margin-top: 40px; }
+  .gallery-section .gallery-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .gallery-section .gallery-title {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .gallery-section .gallery-desc {
+    font-size: 15px;
+    color: var(--fg);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    font-weight: 500;
+    max-width: 640px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  }
+  .gallery-img {
+    background: #f0f0f0;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .gallery-img.col-3 { grid-column: span 3; }
+  .gallery-img.col-4 { grid-column: span 4; }
+  .gallery-img.col-6 { grid-column: span 6; }
+  .gallery-img.col-12 { grid-column: span 12; }
+  .gallery-img.r-portrait { aspect-ratio: 3/4; }
+  .gallery-img.r-landscape { aspect-ratio: 4/3; }
+  .gallery-img.r-square { aspect-ratio: 1/1; }
+  .gallery-img.r-wide { aspect-ratio: 16/9; }
+  .gallery-img.r-banner { aspect-ratio: 1438/425; background-size: contain; background-repeat: no-repeat; background-color: #f5f5f3; }
+  .gallery-img.r-strip { aspect-ratio: 1438/201; background-size: contain; background-repeat: no-repeat; background-color: #f5f5f3; }
+  .gallery-img.fit { background-size: contain !important; background-repeat: no-repeat; background-color: #f5f5f3; }
+  .gallery-img.r-2to1 { aspect-ratio: 2/1; }
+  @media (max-width: 768px) {
+    .gallery-img.col-3 { grid-column: span 3; }
+    .gallery-img.col-4 { grid-column: span 6; }
+    .gallery-img.col-6 { grid-column: span 6; }
+  }
+  .gallery-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--soft);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Expertise */
+  .expertise-list { border-top: 1px solid var(--border); }
+  .expertise-item {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    align-items: center;
+    transition: padding 0.4s ease;
+  }
+  .expertise-item:hover { padding-left: 16px; }
+  .expertise-num { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.18em; font-variant-numeric: tabular-nums; }
+  .expertise-name { font-size: clamp(22px, 3vw, 40px); font-weight: 700; letter-spacing: -0.025em; line-height: 1; color: var(--fg); }
+  @media (max-width: 768px) {
+    .expertise-item { grid-template-columns: 50px 1fr; gap: 14px; padding: 18px 0; }
+  }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; align-items: start; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 24px; } }
+  .about-title { font-size: clamp(28px, 4vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--fg); }
+  .about-text { font-size: 15px; line-height: 1.7; color: var(--fg); font-weight: 500; }
+  .about-text p + p { margin-top: 14px; }
+  .about-text strong { font-weight: 700; }
+  .about-stacked { max-width: 720px; text-align: left; }
+
+  /* Contact */
+  .contact {
+    text-align: center;
+    padding: 130px 40px;
+    background: var(--fg);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(255,255,255,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .contact-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    position: relative;
+  }
+  .contact-title {
+    font-size: clamp(40px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 40px;
+    color: #fff;
+    position: relative;
+  }
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 44px;
+    background: #fff;
+    color: var(--fg);
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    box-shadow: 0 6px 30px rgba(255,255,255,0.15);
+  }
+  .contact-cta:hover { transform: scale(1.05); box-shadow: 0 8px 40px rgba(255,255,255,0.25); }
+  .contact-cta .arrow {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--fg);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+  }
+  .contact-cta:hover .arrow { transform: rotate(-45deg); }
+  .contact-info {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .contact-info-item { text-align: left; }
+  .contact-info-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; color: rgba(255,255,255,0.5); }
+  .contact-info-value {
+    font-size: 14px;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    font-weight: 500;
+    transition: border-color 0.3s ease;
+    padding-bottom: 2px;
+  }
+  .contact-info-value:hover { border-color: #fff; }
+
+  footer {
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    font-weight: 500;
+  }
+  footer a { color: var(--muted); text-decoration: none; transition: color 0.3s ease; }
+  footer a:hover { color: var(--fg); }
+  .footer-links { display: flex; gap: 22px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav" class="hero-mode">
+  <a href="#" class="logo-block">
+    <span class="logo-name">Laora Pannozzo<sup>©</sup></span>
+    <span class="logo-sub">Directrice Artistique &amp; Motion Designer</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#projets">Projets</a>
+      <a href="#about">À propos</a>
+      <a href="#expertise">Expertise</a>
+    </div>
+    <a href="#contact" class="nav-cta">Me contacter</a>
+  </div>
+</nav>
+
+<!-- SHOWREEL HERO -->
+<header class="showreel">
+  <video id="showreel" autoplay muted loop playsinline preload="auto" poster="videos/posters/showreel-hero-v2.jpg">
+    <source src="videos/showreel-hero-web.mp4" type="video/mp4">
+  </video>
+  <div class="scroll-hint-hero">Scroll</div>
+  <button class="sound-toggle" id="soundToggle" aria-label="Activer le son">
+    <svg id="iconMute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+    <svg id="iconSound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+  </button>
+</header>
+
+<!-- PROJECTS — Spike Bowl style on black bg -->
+<section id="projets" class="showcase">
+  <div class="showcase-top">
+    <div class="showcase-eyebrow">Projet — 2024 / 2026</div>
+    <div class="showcase-counter" id="projectsMeta">001 — 007</div>
+  </div>
+
+  <div class="showcase-stage">
+    <div class="thumbs-row" id="thumbsRow1"></div>
+    <div class="thumbs-row" id="thumbsRow2"></div>
+    <div class="showcase-active-pane">
+      <h3 class="showcase-active-title" id="activeTitle">Marah</h3>
+    </div>
+  </div>
+
+  <div class="showcase-bottom">
+    <div class="showcase-active-info" id="activeInfo">
+      <div class="small-num">001 / 007</div>
+      <div class="name-big">Mugler</div>
+      <div class="tags-small">Direction Artistique · Motion · 2026</div>
+    </div>
+    <div class="project-list" id="projectList"></div>
+  </div>
+</section>
+
+<!-- ABOUT — moved before Expertise, title removed -->
+<section id="about">
+  <div class="section-label">À propos</div>
+  <div class="about-text about-stacked reveal">
+    <p><strong>Directrice artistique spécialisée en design et motion.</strong></p>
+    <p>Formée aux <strong>Gobelins</strong>, j'y ai appris les bases du graphisme et de l'animation : créer des images claires, rythmées et efficaces. J'ai ensuite suivi un Master en direction artistique à <strong>e-artsup</strong>, où j'ai appris à construire des concepts, raconter des histoires et penser des projets dans leur globalité.</p>
+    <p>Aujourd'hui, je conçois des identités, des films et des campagnes, de l'idée à la réalisation.</p>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-label">Expertise</div>
+  <div class="expertise-list">
+    <div class="expertise-item reveal"><div class="expertise-num">001</div><div class="expertise-name">Direction Artistique</div></div>
+    <div class="expertise-item reveal"><div class="expertise-num">002</div><div class="expertise-name">Motion &amp; 3D</div></div>
+    <div class="expertise-item reveal"><div class="expertise-num">003</div><div class="expertise-name">Graphisme</div></div>
+    <div class="expertise-item reveal"><div class="expertise-num">004</div><div class="expertise-name">IA Créative</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-eyebrow">Disponible pour de nouveaux projets</div>
+  <h2 class="contact-title">Travaillons ensemble.</h2>
+  <a href="mailto:laora.pannozzo@gmail.com" class="contact-cta">
+    Démarrer un projet
+    <span class="arrow">→</span>
+  </a>
+  <div class="contact-info">
+    <div class="contact-info-item"><div class="contact-info-label">Email</div><a href="mailto:laora.pannozzo@gmail.com" class="contact-info-value">laora.pannozzo@gmail.com</a></div>
+    <div class="contact-info-item"><div class="contact-info-label">Téléphone</div><a href="tel:+33633932878" class="contact-info-value">06 33 93 28 78</a></div>
+    <div class="contact-info-item"><div class="contact-info-label">LinkedIn</div><a href="https://www.linkedin.com/in/laora-pannozzo-b10a39228/" target="_blank" rel="noopener" class="contact-info-value">Laora Pannozzo</a></div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Laora Pannozzo</div>
+  <div class="footer-links">
+    <a href="mailto:laora.pannozzo@gmail.com">Email</a>
+    <a href="tel:+33633932878">06 33 93 28 78</a>
+    <a href="https://www.linkedin.com/in/laora-pannozzo-b10a39228/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<a href="#contact" class="floating-contact" id="floatingContact">
+  Contact
+  <span class="arrow">→</span>
+</a>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal">
+  <button class="modal-close" id="modalClose" aria-label="Fermer">✕</button>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+  const projects = [
+    {
+      slug: 'marah', name: 'Marah', tags: 'Direction Artistique · Marque', year: '2024',
+      video: 'videos/marah.mp4', poster: 'videos/posters/marah.jpg',
+      ratio: '4096/2160', orientation: 'horizontal',
+      role: 'Direction Artistique, Identité de Marque, Scénario',
+      tools: 'Blender, Cinema 4D, After Effects, Photoshop',
+      duration: 'Projet de marque',
+      concept: "Direction artistique complète d'une marque de mode : identité visuelle, motion et shooting photo de la collection. Univers baroque revisité, où l'ornement rencontre le streetwear contemporain.",
+      story: "Le récit visuel mêle motifs brodés, masques sculptés et packaging en boîte rouge laqué scellée. Chaque pièce — du sweat à la t-shirt en passant par l'écrin — prolonge le langage graphique de la marque dans la matière.\n\nCrédits — Photographies réalisées par Les Échecs de Production sous ma direction artistique. Vidéo réalisée par Timothé Massisian, également sous ma direction artistique et d'après mon scénario.",
+      galleries: [{
+        eyebrow: "Shooting de marque · 2024",
+        title: "Le shooting photo Marah.",
+        desc: "Une mise en image complète de la collection : portraits stylisés, détails de broderie main, packaging en boîte laqué. Direction artistique du concept au tirage final.",
+        images: [
+          { src: 'images/marah/01.jpg', col: 'col-12', ratio: 'r-landscape' },
+          { src: 'images/marah/04.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/06.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/07.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/02.jpg', col: 'col-6', ratio: 'r-landscape' },
+          { src: 'images/marah/03.jpg', col: 'col-6', ratio: 'r-landscape' },
+          { src: 'images/marah/08.jpg', col: 'col-6', ratio: 'r-portrait' },
+          { src: 'images/marah/09.jpg', col: 'col-6', ratio: 'r-portrait' },
+          { src: 'images/marah/05.jpg', col: 'col-12', ratio: 'r-landscape' },
+          { src: 'images/marah/11.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/12.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/13.jpg', col: 'col-4', ratio: 'r-portrait' },
+          { src: 'images/marah/10.jpg', col: 'col-12', ratio: 'r-landscape' }
+        ]
+      }]
+    },
+    {
+      slug: 'mugler', name: 'Mugler', tags: 'Direction Artistique · Motion', year: '2026',
+      video: 'videos/mugler.mp4', poster: 'videos/posters/mugler.jpg',
+      ratio: '16/9', orientation: 'horizontal',
+      role: 'Direction Artistique, Motion Design',
+      tools: 'After Effects, Cinema 4D, Premiere Pro',
+      duration: 'Projet de fin de Master 2 — en collaboration avec Publicis Luxe',
+      analysis: "L'ADN Mugler — La maison se distingue par une approche audacieuse et futuriste, où l'excès devient une forme de raffinement. Une image architecturale, structurée, presque extraterrestre, qui se reflète dans ses créations olfactives.\n\nLes Exceptions — Une ré-interprétation des grandes familles olfactives classiques. La gamme brise les codes de la parfumerie traditionnelle en introduisant des ingrédients inattendus, créant un contraste saisissant entre classicisme et avant-garde.\n\nLa cible — Des connaisseurs en quête de rareté, des amateurs attirés par l'exclusivité. Une clientèle unisexe, urbaine, sophistiquée.",
+      concept: "Le concept met en lumière le contraste entre la puissance brute de la nature et le raffinement de la haute parfumerie. La vidéo propose un voyage sensoriel où les ingrédients — lavande, coriandre, poivre rose, rose — se confrontent. De cette rencontre naît un moment clé : la matière sauvage se fracture pour révéler une essence rare et sophistiquée, incarnant l'âme de Mugler.",
+      story: "Le récit visuel s'articule autour de la silhouette et du mouvement, avec un travail typographique fort et des transitions pensées comme des coupes de couture.\n\nCrédits — Projet réalisé en collaboration avec Louis Vast, Louis Boulfroy et Jeremy Souleyrau.",
+      galleries: [
+        {
+          eyebrow: "Storyboard · 2026",
+          title: "Storyboard.",
+          desc: "Découpage plan par plan : du cadrage initial à la chute finale, le récit construit séquence par séquence.",
+          images: [
+            { src: 'images/mugler/storyboard-01.png', col: 'col-12', ratio: 'r-landscape', fit: true },
+            { src: 'images/mugler/storyboard-02.png', col: 'col-12', ratio: 'r-landscape', fit: true }
+          ]
+        },
+        {
+          eyebrow: "Moodboard · 2026",
+          title: "Moodboard.",
+          desc: "Inspirations et références visuelles. La matière première sensorielle qui a nourri la direction artistique.",
+          images: [
+            { src: 'images/mugler/moodboard-01.png', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/mugler/moodboard-02.png', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/mugler/moodboard-03.png', col: 'col-4', ratio: 'r-portrait' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'broadcast-design', name: 'Broadcast Design', tags: 'Motion · Direction Artistique', year: '2026',
+      video: 'videos/broadcast-web.mp4', poster: 'videos/posters/broadcast-design-v3.jpg',
+      ratio: '16/9', orientation: 'horizontal',
+      role: 'Direction Artistique, Motion Design (avec Valentine Rault)',
+      tools: 'After Effects, Illustrator',
+      duration: 'Projet de fin d\'année — Master 2 Direction Artistique',
+      analysis: "Charte existante — fond monochrome uni et saturé (une couleur différente par artiste), décor minimal limité à un simple cube ou plateau épuré jouant sur la couleur du fond, éclairage homogène sans effet pour mettre en valeur l'artiste. À valoriser dans le redesign : la singularité de chaque artiste, l'esthétique colorée et l'élégance du design minimaliste.",
+      concept: "L'idée est de créer un générique composé de carrés colorés et dynamiques, qui évoquent la diversité des artistes passés sur COLORS. Puis, à la fin, tout s'efface pour ne laisser qu'une seule couleur pleine à l'écran : celle de l'artiste à venir. Un générique avec plan de fin déclinable en fonction de la couleur attribuée à chaque artiste.",
+      story: "Collaboration avec Valentine Rault. Travail sur un univers visuel cohérent du logo à la signalétique animée, en tenant compte des contraintes techniques de diffusion.",
+      galleries: [
+        {
+          eyebrow: "Charte existante · 2026",
+          title: "Référence : la charte COLORS.",
+          desc: "Capture de la charte broadcast existante avant redesign. Point de départ de l'analyse visuelle.",
+          images: [
+            { src: 'images/broadcast-design/charte-existante.png', col: 'col-12', ratio: 'r-banner' }
+          ]
+        },
+        {
+          eyebrow: "Moodboard · 2026",
+          title: "Moodboard.",
+          desc: "Références graphiques et inspirations visuelles : modernisme suisse, typographie épurée, jeux de couleurs saturées.",
+          images: [
+            { src: 'images/broadcast-design/mood-02.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/broadcast-design/mood-03.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/broadcast-design/mood-04.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/broadcast-design/mood-05.jpg', col: 'col-12', ratio: 'r-landscape' },
+            { src: 'images/broadcast-design/mood-01.jpg', col: 'col-6', ratio: 'r-square' },
+            { src: 'images/broadcast-design/mood-06.jpg', col: 'col-6', ratio: 'r-portrait' }
+          ]
+        },
+        {
+          eyebrow: "Storyboard · 2026",
+          title: "Storyboard.",
+          desc: "Découpage plan par plan : carrés colorés en mouvement qui se résolvent en une couleur pleine, attribuée à l'artiste à venir.",
+          images: [
+            { src: 'images/broadcast-design/story.png', col: 'col-12', ratio: 'r-wide', fit: true }
+          ]
+        },
+        {
+          eyebrow: "Déclinaisons · 2026",
+          title: "Déclinaisons.",
+          desc: "Variations chromatiques du plan de fin : une couleur pleine attribuée à chaque artiste, prolongement direct du concept.",
+          images: [
+            { src: 'images/broadcast-design/declinaisons.png', col: 'col-12', ratio: 'r-strip' }
+          ]
+        },
+        {
+          position: 'before',
+          images: [
+            { src: 'videos/broadcast-bug.mp4', poster: 'videos/posters/broadcast-bug.jpg', col: 'col-6', ratio: 'r-landscape' },
+            { src: 'videos/broadcast-synthe.mp4', poster: 'videos/posters/broadcast-synthe.jpg', col: 'col-6', ratio: 'r-landscape' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'prisme', name: 'Prisme', tags: 'Direction Artistique · Motion', year: '2025',
+      video: 'videos/prisme-web.mp4', poster: 'videos/posters/prisme.jpg',
+      ratio: '16/9', orientation: 'horizontal',
+      role: 'Direction Artistique, Motion Design',
+      tools: 'After Effects',
+      duration: 'Lancement d\'application — Thales',
+      concept: "Exploration visuelle autour de la lumière, de la réfraction et du prisme. Un univers graphique où la couleur se décompose et se recompose en mouvement.",
+      story: "Le motion joue avec les angles, les éclats et les transparences pour traduire l'idée du prisme : un seul rayon, une multitude de récits.",
+      galleries: [
+        {
+          eyebrow: "Moodboard · 2025",
+          title: "Moodboard.",
+          desc: "Références visuelles : motion design, identités graphiques contemporaines, typographies dynamiques.",
+          images: [
+            { src: 'images/prisme/mood-04.jpg', col: 'col-12', ratio: 'r-landscape' },
+            { src: 'images/prisme/mood-02.jpg', col: 'col-4', ratio: 'r-landscape' },
+            { src: 'images/prisme/mood-05.jpg', col: 'col-4', ratio: 'r-landscape' },
+            { src: 'images/prisme/mood-03.jpg', col: 'col-4', ratio: 'r-landscape' },
+            { src: 'images/prisme/mood-01.jpg', col: 'col-6', ratio: 'r-landscape', fit: true },
+            { src: 'images/prisme/mood-06.jpg', col: 'col-6', ratio: 'r-landscape' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'effet-papillon', name: 'Effet Papillon', tags: 'Motion · Storytelling', year: '2024',
+      video: 'videos/effet-papillon-web.mp4', poster: 'videos/posters/effet-papillon-v4.jpg',
+      ratio: '9/16', orientation: 'vertical',
+      role: 'Motion Design, Storytelling (avec Robin)',
+      tools: 'After Effects, Photoshop',
+      duration: 'Collaboration avec Tilt',
+      concept: "Court-métrage motion explorant l'idée de l'effet papillon : comment un geste minuscule peut bouleverser tout un récit.",
+      story: "Co-réalisé avec Robin. Le storytelling visuel s'appuie sur des transitions fluides et des changements d'échelle pour faire ressentir la propagation du choc initial.",
+      galleries: [
+        {
+          eyebrow: "Moodboard · 2024",
+          title: "Moodboard.",
+          desc: "Références visuelles : motifs floraux, encres et illustrations narratives.",
+          images: [
+            { src: 'images/effet-papillon/mood-01.jpg', col: 'col-3', ratio: 'r-portrait' },
+            { src: 'images/effet-papillon/mood-02.jpg', col: 'col-3', ratio: 'r-portrait' },
+            { src: 'images/effet-papillon/mood-03.jpg', col: 'col-3', ratio: 'r-portrait' },
+            { src: 'images/effet-papillon/mood-04.jpg', col: 'col-3', ratio: 'r-portrait' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'chanel', name: 'Chanel', tags: 'Motion · Direction Artistique', year: '2025',
+      video: 'videos/chanel-v2.mp4', poster: 'videos/posters/chanel-v2.jpg',
+      ratio: '9/16', orientation: 'vertical',
+      role: 'Direction Artistique, Motion Design',
+      tools: 'After Effects, Cinema 4D, Photoshop',
+      duration: 'Test technique — candidature',
+      concept: "Exercice motion autour de l'univers Chanel. Travail sur l'élégance, le rythme et la précision graphique propres à la maison.",
+      story: "Le récit visuel s'appuie sur la typographie iconique et la pureté du noir et blanc, prolongée par des transitions fluides et minimales.",
+      galleries: [
+        {
+          eyebrow: "Moodboard · 2025",
+          title: "Moodboard.",
+          desc: "Références visuelles : codes iconiques de la maison, typographie, packaging et matières.",
+          images: [
+            { src: 'images/chanel/mood-01.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/chanel/mood-02.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/chanel/mood-03.jpg', col: 'col-4', ratio: 'r-portrait' },
+            { src: 'images/chanel/mood-04.jpg', col: 'col-6', ratio: 'r-portrait' },
+            { src: 'images/chanel/mood-05.jpg', col: 'col-6', ratio: 'r-portrait' }
+          ]
+        }
+      ]
+    },
+    {
+      slug: 'quatre-secondes', name: '4 secondes d\'inattention', tags: 'Motion · Direction Artistique', year: '2026',
+      video: 'videos/showreel.mp4', poster: 'videos/posters/showreel.jpg',
+      ratio: '1/1', orientation: 'square',
+      role: 'Direction Artistique, Motion Design',
+      tools: 'Blender, After Effects, Premiere Pro',
+      duration: 'Projet de mémoire — Master 2',
+      analysis: "Le projet — Ce projet traite de la sécurité routière. En 2023, la France a recensé plus de 53 000 accidents corporels et 3 170 décès, la majorité liés à des erreurs humaines comme l'usage du téléphone au volant. Malgré les campagnes, ces chiffres restent alarmants. « 4 secondes d'inattention » est une courte vidéo pour les réseaux sociaux : un conducteur lit un SMS, survient un accident, puis apparaît le message : « À 90 km/h, 4 secondes d'inattention, c'est un terrain de football parcouru à l'aveugle. »\n\nPourquoi ? — Les jeunes adultes, exposés aux risques routiers, réagissent peu aux campagnes longues. Ce format court et percutant s'adapte à leurs usages numériques et privilégie émotion et réflexion. En représentant une scène réaliste, il provoque une introspection durable. Aujourd'hui en 2025, il est inacceptable que des vies soient encore brisées pour un simple manque d'attention.",
+      concept: "Format carré pensé pour les réseaux.",
+      story: "Quelques secondes suffisent. Le récit se concentre sur l'intervalle, ce moment suspendu où l'attention se relâche, et tout bascule.",
+      galleries: [
+        {
+          eyebrow: "Moodboard · 2026",
+          title: "Moodboard.",
+          desc: "Captures de campagnes de prévention, références photographiques et typographiques.",
+          images: [
+            { src: 'images/quatre-secondes/mood-01.png', col: 'col-12', ratio: 'r-wide', fit: true },
+            { src: 'images/quatre-secondes/mood-02.png', col: 'col-6', ratio: 'r-wide', fit: true },
+            { src: 'images/quatre-secondes/mood-03.png', col: 'col-6', ratio: 'r-wide', fit: true },
+            { src: 'images/quatre-secondes/mood-04.jpg', col: 'col-12', ratio: 'r-2to1', fit: true },
+            { src: 'images/quatre-secondes/mood-06.jpg', col: 'col-4', ratio: 'r-portrait', fit: true },
+            { src: 'images/quatre-secondes/mood-05.jpg', col: 'col-8', ratio: 'r-landscape', fit: true }
+          ]
+        },
+        {
+          eyebrow: "Storyboard · 2026",
+          title: "Storyboard.",
+          desc: "Découpage visuel de la séquence : du SMS à l'accident, jusqu'au message final.",
+          images: [
+            { src: 'images/quatre-secondes/storyboard.png', col: 'col-12', ratio: 'r-landscape', fit: true }
+          ]
+        },
+        {
+          eyebrow: "Affiches · 2026",
+          title: "Affiches de sensibilisation.",
+          desc: "Déclinaison print du projet : deux affiches accompagnant la campagne sur les réseaux sociaux.",
+          images: [
+            { src: 'images/quatre-secondes/affiche-01.jpg', col: 'col-6', ratio: 'r-portrait' },
+            { src: 'images/quatre-secondes/affiche-02.png', col: 'col-6', ratio: 'r-portrait' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* Sort by orientation but keep a single global numbering */
+  const horizontals = projects.filter(p => p.orientation === 'horizontal');
+  const verticals = projects.filter(p => p.orientation === 'vertical');
+  const squares = projects.filter(p => p.orientation === 'square');
+  const ordered = [...horizontals, ...verticals, ...squares];
+  const total = ordered.length;
+  const totalStr = String(total).padStart(3, '0');
+
+  const activeTitle = document.getElementById('activeTitle');
+  const activeInfo = document.getElementById('activeInfo');
+  const projectsMeta = document.getElementById('projectsMeta');
+  const projectList = document.getElementById('projectList');
+
+  function makeThumb(p, i) {
+    const card = document.createElement('div');
+    card.className = 'project-card thumb-card';
+    card.dataset.idx = i;
+    card.dataset.slug = p.slug;
+    card.innerHTML = `
+      <div class="project-thumb" style="--ratio: ${p.ratio}">
+        <video src="${p.video}" poster="${p.poster}" autoplay muted loop playsinline preload="auto"></video>
+        <div class="project-overlay"><span class="project-view-btn"><span class="dot"></span>Voir</span></div>
+      </div>
+    `;
+    card.addEventListener('mouseenter', () => setActive(i));
+    card.addEventListener('click', () => openModal(p.slug));
+    return card;
+  }
+
+  /* Two rows: horizontals on row 1, verticals + square on row 2 */
+  const thumbsRow1 = document.getElementById('thumbsRow1');
+  const thumbsRow2 = document.getElementById('thumbsRow2');
+  ordered.forEach((p, i) => {
+    const thumb = makeThumb(p, i);
+    if (p.orientation === 'horizontal') thumbsRow1.appendChild(thumb);
+    else thumbsRow2.appendChild(thumb);
+  });
+
+  /* Bottom numbered list */
+  ordered.forEach((p, i) => {
+    const num = String(i + 1).padStart(3, '0');
+    const li = document.createElement('button');
+    li.className = 'project-list-item' + (i === 0 ? ' active' : '');
+    li.dataset.idx = i;
+    li.innerHTML = `<span class="num">${num}</span><span class="name">${p.name}</span>`;
+    li.addEventListener('mouseenter', () => setActive(i));
+    li.addEventListener('click', () => openModal(p.slug));
+    projectList.appendChild(li);
+  });
+
+  function setActive(i) {
+    const p = ordered[i];
+    if (!p) return;
+    const num = String(i + 1).padStart(3, '0');
+    activeTitle.style.opacity = '0';
+    setTimeout(() => {
+      activeTitle.textContent = p.name;
+      activeTitle.style.opacity = '1';
+    }, 120);
+    projectsMeta.textContent = `${num} — ${totalStr}`;
+    activeInfo.querySelector('.small-num').textContent = `${num} / ${totalStr}`;
+    activeInfo.querySelector('.name-big').textContent = p.name;
+    activeInfo.querySelector('.tags-small').textContent = `${p.tags} · ${p.year}`;
+    document.querySelectorAll('.project-list-item').forEach((t, idx) => t.classList.toggle('active', idx === i));
+    document.querySelectorAll('.thumbs-row .project-card').forEach((t, idx) => t.classList.toggle('active', idx === i));
+  }
+  setActive(0);
+
+  /* MODAL */
+  const modal = document.getElementById('modal');
+  const modalContent = document.getElementById('modalContent');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(slug) {
+    const p = projects.find(x => x.slug === slug);
+    if (!p) return;
+    const orientationClass = p.orientation === 'vertical' ? 'vertical' : (p.orientation === 'square' ? 'square' : '');
+
+    /* Galleries can be positioned 'before' (right after main video) or 'after' (default, after info block) */
+    const galleryList = p.galleries || (p.gallery ? [p.gallery] : []);
+    function renderGallery(g) {
+      const itemsHTML = g.images.map(item => {
+        const isVideo = item.type === 'video' || /\.(mp4|mov|webm)$/i.test(item.src);
+        if (isVideo) {
+          return `<div class="gallery-img ${item.col} ${item.ratio}" style="background:#000;overflow:hidden">
+            <video src="${item.src}" ${item.poster ? `poster="${item.poster}"` : ''} autoplay muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+          </div>`;
+        }
+        const fitClass = item.fit ? ' fit' : '';
+        return `<div class="gallery-img ${item.col} ${item.ratio}${fitClass}" style="background-image: url('${item.src}')"></div>`;
+      }).join('');
+      return `
+        <div class="gallery-section">
+          ${g.eyebrow ? `<div class="gallery-eyebrow">${g.eyebrow}</div>` : ''}
+          ${g.title ? `<h3 class="gallery-title">${g.title}</h3>` : ''}
+          ${g.desc ? `<p class="gallery-desc">${g.desc}</p>` : ''}
+          <div class="gallery-grid">${itemsHTML}</div>
+        </div>
+      `;
+    }
+    const galleriesBefore = galleryList.filter(g => g.position === 'before').map(renderGallery).join('');
+    const galleriesAfter = galleryList.filter(g => g.position !== 'before').map(renderGallery).join('');
+
+    modalContent.innerHTML = `
+      <div class="modal-eyebrow">Projet · ${p.year}</div>
+      <h2 class="modal-title">${p.name}</h2>
+      <div class="modal-video ${orientationClass}" style="--ratio: ${p.ratio}">
+        <video src="${p.video}" poster="${p.poster}" autoplay muted loop playsinline controls></video>
+      </div>
+      ${galleriesBefore}
+      <div class="modal-info">
+        <div class="modal-side">
+          <dl>
+            <div><dt>Rôle</dt><dd>${p.role}</dd></div>
+            <div><dt>Outils</dt><dd>${p.tools}</dd></div>
+            <div><dt>Cadre</dt><dd>${p.duration}</dd></div>
+            <div><dt>Année</dt><dd>${p.year}</dd></div>
+          </dl>
+        </div>
+        <div class="modal-block">
+          ${p.analysis ? `<h3>Analyse</h3>${p.analysis.split(/\n\n+/).map(t => `<p>${t.replace(/\n/g, '<br>')}</p>`).join('')}` : ''}
+          <h3>Concept</h3>
+          <p>${p.concept}</p>
+          <h3>Storytelling</h3>
+          ${p.story.split(/\n\n+/).map(t => `<p>${t.replace(/\n/g, '<br>')}</p>`).join('')}
+        </div>
+      </div>
+      ${galleriesAfter}
+    `;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => modalContent.innerHTML = '', 400);
+  }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* Cursor */
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .nav-cta').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  document.querySelectorAll('.project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('video'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('video'));
+  });
+
+  /* Reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Sound toggle */
+  const showreelVideo = document.getElementById('showreel');
+  const soundToggle = document.getElementById('soundToggle');
+  const iconMute = document.getElementById('iconMute');
+  const iconSound = document.getElementById('iconSound');
+  soundToggle.addEventListener('click', () => {
+    showreelVideo.muted = !showreelVideo.muted;
+    if (showreelVideo.muted) { iconMute.style.display = ''; iconSound.style.display = 'none'; }
+    else { iconMute.style.display = 'none'; iconSound.style.display = ''; }
+  });
+
+  /* Nav state */
+  const nav = document.getElementById('nav');
+  const showreel = document.querySelector('.showreel');
+  const floatingContact = document.getElementById('floatingContact');
+  function updateNav() {
+    const heroHeight = showreel.offsetHeight;
+    const scrolled = window.scrollY > heroHeight - 80;
+    nav.classList.toggle('hero-mode', !scrolled);
+    nav.classList.toggle('scrolled', scrolled);
+    floatingContact.classList.toggle('show', window.scrollY > heroHeight * 0.6);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+
+</body>
+</html>
